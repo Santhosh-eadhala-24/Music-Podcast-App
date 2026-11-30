@@ -18,14 +18,5 @@ export const PODCASTS: Track[] = [
     src: "/audio/podcast2.mp3",
     cover: "/covers/podcast2.jpg",
     duration: 300,
-  },
-  {
-    id: "p3",
-    title: "Ep 3: Pitching Investors in 2026",
-    artist: "Arjun Mehta & Tara Nair",
-    album: "Venture & Vision",
-    src: "/audio/podcast3.mp3",
-    cover: "/covers/podcast3.jpg",
-    duration: 300,
-  },
+  }
 ];
