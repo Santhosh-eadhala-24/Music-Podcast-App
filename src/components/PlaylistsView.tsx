@@ -4,6 +4,7 @@ import { Check, ListMusic, Pencil, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useLibrary } from "@/store/library";
+import { TrackRowsSkeleton } from "./Skeleton";
 
 export function PlaylistsView() {
   const playlists = useLibrary((s) => s.playlists);
@@ -44,7 +45,9 @@ export function PlaylistsView() {
       </form>
 
       {!hydrated ? (
-        <p className="mt-8 text-sm text-white/60">Loading…</p>
+        <div className="mt-6">
+          <TrackRowsSkeleton />
+        </div>
       ) : playlists.length === 0 ? (
         <p className="mt-8 text-sm text-white/60">No playlists yet. Create one above, or use the ⋮ menu on any song.</p>
       ) : (

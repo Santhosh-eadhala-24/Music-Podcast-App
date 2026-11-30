@@ -6,7 +6,7 @@ import { getArtist, getArtists } from "@/lib/library";
 
 export function generateStaticParams() {
   return getArtists().map((artist) => ({ slug: artist.slug }));
-}
+}//dynamic routes
 
 export default async function ArtistPage({ params }: PageProps<"/artist/[slug]">) {
   const { slug } = await params;

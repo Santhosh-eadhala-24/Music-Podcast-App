@@ -6,7 +6,8 @@ import { getAlbum, getAlbums, slugify } from "@/lib/library";
 
 export function generateStaticParams() {
   return getAlbums().map((album) => ({ slug: album.slug }));
-}
+}//dynamic routes
+
 
 export default async function AlbumPage({ params }: PageProps<"/album/[slug]">) {
   const { slug } = await params;

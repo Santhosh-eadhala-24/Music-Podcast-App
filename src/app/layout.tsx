@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { Nav } from "@/components/Nav";
 import { Player } from "@/components/Player";
+import { PlaylistDropTray } from "@/components/PlaylistDropTray";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Music & Podcast ",
+  title: "Music & Podcast",
   description: "Your music and podcast streaming platform",
 };
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <main className="pb-32">{children}</main>
         <Player />
+        <PlaylistDropTray />
       </body>
     </html>
   );

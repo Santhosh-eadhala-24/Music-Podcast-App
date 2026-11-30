@@ -24,6 +24,12 @@ export function TrackList({ tracks, playlistId }: TrackListProps) {
         return (
           <li
             key={track.id}
+            draggable
+            data-track-id={track.id}
+            onDragStart={(e) => {
+              e.dataTransfer.setData("application/x-track-id", track.id);
+              e.dataTransfer.effectAllowed = "copy";
+            }}
             className={`group flex items-center rounded-lg transition-colors hover:bg-white/10 ${current ? "bg-white/10" : ""}`}
           >
             <button
@@ -52,7 +58,7 @@ export function TrackList({ tracks, playlistId }: TrackListProps) {
                 alt=""
                 width={48}
                 height={48}
-                className="size-12 shrink-0 rounded object-cover"
+                className="size-12 shrink-0 rounded bg-white/10 object-cover"
               />
               <span className="min-w-0 flex-1">
                 <span className={`block truncate text-sm font-medium ${current ? "text-emerald-400" : ""}`}>

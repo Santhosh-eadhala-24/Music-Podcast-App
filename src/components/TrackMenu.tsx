@@ -128,7 +128,7 @@ export function TrackMenu({ track, playlistId }: TrackMenuProps) {
               width: WIDTH,
               transform: position.above ? "translateY(-100%)" : undefined,
             }}
-            className="z-[60] rounded-xl border border-white/10 bg-neutral-900 p-1 text-white shadow-xl"
+            className="z-60 rounded-xl border border-white/10 bg-neutral-900 p-1 text-white shadow-xl"
           >
             {view === "main" ? (
               <>

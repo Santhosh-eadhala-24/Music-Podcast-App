@@ -6,6 +6,7 @@ import { getTrack } from "@/lib/library";
 import type { Track } from "@/lib/types";
 import { useLibrary } from "@/store/library";
 import { PlayAllButton } from "./PlayAllButton";
+import { TrackRowsSkeleton } from "./Skeleton";
 import { TrackList } from "./TrackList";
 
 export function PlaylistView({ params }: { params: Promise<{ id: string }> }) {
@@ -13,7 +14,13 @@ export function PlaylistView({ params }: { params: Promise<{ id: string }> }) {
   const playlist = useLibrary((s) => s.playlists.find((p) => p.id === id));
   const hydrated = useLibrary((s) => s.hydrated);
 
-  if (!hydrated) return <p className="p-6 text-sm text-white/60">Loading…</p>;
+  if (!hydrated) {
+    return (
+      <div className="mx-auto max-w-4xl p-6">
+        <TrackRowsSkeleton />
+      </div>
+    );
+  }
 
   if (!playlist) {
     return (
