@@ -1,49 +1,80 @@
 # Music & Podcast Streaming App
 
-A music and podcast player built with Next.js (App Router), TypeScript, Tailwind CSS and zustand.
+A modern music and podcast streaming web application built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Zustand**, featuring uninterrupted cross-page playback, a real-time Web Audio visualizer, synced LRC lyrics, and dynamic album-art theming.
 
-Live demo: _add your Vercel link here_
-
-## Run it
-
-```bash
-npm install
-npm run dev        # http://localhost:3000
-```
-
-Checks: `npm run lint`, `npx tsc --noEmit`, `npm run build`.
+**Live Demo:** (https://music-podcast-app.vercel.app/)
 
 ## Features
 
-- **Persistent player**: one `<audio>` element lives in the root layout, so playback never restarts when you change pages. Play/pause, seek, volume, shuffle, repeat (off, all, one).
-- **Mini and full screen player**: the bottom bar expands into a full screen view with a large cover, controls, a live visualizer and synced lyrics.
-- **Visualizer**: frequency bars drawn on a canvas from a Web Audio `AnalyserNode`.
-- **Synced lyrics**: LRC timestamps, the current line scrolls to the middle, click a line to seek. Demo lyrics are included. Real lyrics are copyrighted, so add LRC text only for songs you may use, in `src/lib/lyrics.ts`.
-- **Theme from album art**: the main color of the cover tints the page glow and the full screen player.
-- **Queue**: drag to reorder, remove, jump to a track, "Play next" and "Add to queue".
-- **Playlists**: create, rename, delete. Add songs from the ⋮ menu on any song, or drag a song row onto a playlist (a drop panel appears on every page). Remove songs on the playlist page.
-- **Library**: Songs, Albums, Artists and Podcasts with instant search and filters, plus "Recently played" and "Made for you" (built from play counts).
-- **Saved on reload**: queue, volume, shuffle, repeat, playlists and play history are stored in `localStorage`.
-- **Keyboard and media keys**: Space play/pause, ←/→ seek 5s, N next, P previous, M mute, S shuffle, R repeat, Q queue, E full screen, Shift+↑/↓ volume. Media keys and the lock screen work through the Media Session API.
-- **Responsive layout**, loading skeletons, empty states, and reduced-motion support.
+- **Persistent Cross-Page Playback:** A single `<audio>` element lives in the root layout (`layout.tsx`), keeping playback uninterrupted as you navigate between pages, with play/pause, seek, volume, shuffle, and repeat (`off`, `all`, `one`).
+- **Mini & Full-Screen Player:** Expand the bottom player bar into a full-screen view with large cover art, playback controls, a live frequency visualizer, and synced lyrics.
+- **Real-Time Audio Visualizer:** Frequency bars rendered on an HTML `<canvas>` powered by the Web Audio API (`AnalyserNode`).
+- **Synced Lyrics (LRC):** Parses LRC timestamps, auto-scrolls the active line to the center, and supports click-to-seek.
+- **Dynamic Album-Art Theming:** Extracts the dominant color from the current cover art to dynamically tint the page glow and full-screen player.
+- **Interactive Queue Management:** Drag-and-drop reordering, track removal, instant jump-to-track, **Play next**, and **Add to queue**.
+- **Custom Playlists:** Create, rename, and delete playlists; add songs via the `⋮` track menu or drag-and-drop any song row onto the persistent playlist drop panel available across every page.
+- **Library & Recommendations:** Browse **Songs**, **Albums**, **Artists**, and **Podcasts** with instant search and filters, plus **Recently played** and **Made for you** mixes generated from play counts.
+- **Persistent State (`localStorage`):** Saves queue, volume, shuffle, repeat mode, playlists, and listening history across page reloads.
+- **Keyboard Shortcuts & Media Session API:** Full keyboard navigation plus hardware media key and lock-screen controls via the Media Session API.
+- **Responsive & Accessible UI:** Adaptive layout across screen sizes, loading skeletons, empty states, and `prefers-reduced-motion` support.
 
-## How it works
+## Tech Stack
 
-| Piece | File |
+- **Framework:** Next.js (App Router), React, TypeScript
+- **Styling:** Tailwind CSS
+- **State Management:** Zustand (persisted to `localStorage`)
+- **Web & Audio APIs:** HTML5 Audio, Web Audio API (`AnalyserNode`), HTML5 Canvas, Media Session API
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
 | --- | --- |
-| Playback state and queue logic | `src/store/player.ts` |
-| Playlists, history, play counts | `src/store/library.ts` |
-| Audio element, effects, bar | `src/components/Player.tsx` |
-| Full screen view | `src/components/ExpandedPlayer.tsx` |
-| Visualizer and audio graph | `src/components/Visualizer.tsx`, `src/lib/audioGraph.ts` |
-| Lyrics | `src/components/Lyrics.tsx`, `src/lib/lrc.ts`, `src/lib/lyrics.ts` |
-| Album-art color | `src/hooks/useDominantColor.ts`, `src/lib/color.ts` |
-| Shortcuts and media keys | `src/hooks/useShortcuts.ts`, `src/hooks/useMediaSession.ts` |
-| Track data | `src/lib/tracks.ts`, `src/lib/podcasts.ts` |
+| `Space` | Play / Pause |
+| `←` / `→` | Seek backward / forward 5s |
+| `N` / `P` | Next / Previous track |
+| `M` | Mute / Unmute |
+| `S` | Toggle Shuffle |
+| `R` | Cycle Repeat (`off` / `all` / `one`) |
+| `Q` | Toggle Queue |
+| `E` | Toggle Full-Screen Player |
+| `Shift + ↑` / `Shift + ↓` | Volume up / down |
 
-The stores are zustand stores. The Player component reads them and drives the audio element through effects, and the audio events (`timeupdate`, `ended`) write back to the store. Because the Player sits in `layout.tsx`, page changes only swap the page content.
+## Architecture & Project Structure
 
-## Audio and licenses
+| Module | File(s) | Responsibility |
+| --- | --- | --- |
+| Player Store | `src/store/player.ts` | Playback state, active track, and queue logic |
+| Library Store | `src/store/library.ts` | Playlists, play history, and play counts |
+| Mini Player Bar | `src/components/Player.tsx` | `<audio>` element, playback side effects, and bottom bar |
+| Full-Screen Player | `src/components/ExpandedPlayer.tsx` | Expanded player view with cover, visualizer, and lyrics |
+| Audio Visualizer | `src/components/Visualizer.tsx`, `src/lib/audioGraph.ts` | Web Audio `AnalyserNode` setup and canvas frequency bars |
+| Synced Lyrics | `src/components/Lyrics.tsx`, `src/lib/lrc.ts`, `src/lib/lyrics.ts` | LRC timestamp parsing and auto-scrolling lyrics UI |
+| Dynamic Theme | `src/hooks/useDominantColor.ts`, `src/lib/color.ts` | Dominant color extraction from cover artwork |
+| Controls & Media Keys | `src/hooks/useShortcuts.ts`, `src/hooks/useMediaSession.ts` | Keyboard shortcuts and Media Session API integration |
+| Catalog Data | `src/lib/tracks.ts`, `src/lib/podcasts.ts` | Song and podcast metadata definitions |
 
-Tracks must be royalty-free. Put audio in `public/audio/` and covers in `public/covers/`, then list them in `src/lib/tracks.ts` and `src/lib/podcasts.ts`.
+The Zustand stores hold playback and library state. `Player.tsx` subscribes to the store and controls the `<audio>` element via React effects, while native audio events (`timeupdate`, `ended`) sync progress back to the store. Because `Player` is mounted inside `layout.tsx`, route transitions only swap page content without interrupting audio.
 
+## Getting Started
+
+### 1. Install Dependencies & Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### 2. Quality & Build Checks
+
+```bash
+npm run lint          # Run ESLint
+npx tsc --noEmit      # Type-check TypeScript
+npm run build         # Create production build
+```
+
+## Adding Audio, Covers & Lyrics
+
+- **Audio & Artwork:** Use royalty-free media only. Place audio files in `public/audio/` and cover images in `public/covers/`, then register them in `src/lib/tracks.ts` and `src/lib/podcasts.ts`.
+- **Lyrics:** Demo LRC lyrics are included. Because commercial song lyrics are copyrighted, only add LRC timestamps in `src/lib/lyrics.ts` for tracks you have permission to use.
